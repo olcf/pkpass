@@ -90,7 +90,7 @@ def check_required_software(**kwargs):
     if SCBackend=="yubi":
         required_tools = {
             "ssl (openssl or libressl)": ["openssl", "libressl"],
-            "yubico-piv-tool": ["yubico-piv-tool", "libp11"],
+            "yubico-piv-tool": ["yubico-piv-tool", "pkcs11-provider"],
         }
     elif SCBackend=="opensc":
         required_tools = {
@@ -131,14 +131,14 @@ def check_links(software):
     software['local']="/usr/local"
     for package,path in software.items():
         pathlib=path+"/lib"
-        needspkcs=["openssl","libp11","local"]
+        needspkcs=["openssl","pkcs11-provider","local"]
         needslibykcs=["yubico-piv-tool","local"]
         checkdir=check_output(["ls","-l",pathlib]).decode('utf-8').strip()
-        if search("engines-3", checkdir):
-            if search("pkcs11.dylib", check_output(["ls","-l",pathlib+"/engines-3"]).decode('utf-8').strip()):
-                print("pkcs11.dylib exists in "+pathlib+"/engines-3")
+        if search("ossl-modules", checkdir):
+            if search("pkcs11.dylib", check_output(["ls","-l",pathlib+"/ossl-modules"]).decode('utf-8').strip()):
+                print("pkcs11.dylib exists in "+pathlib+"/ossl-modules")
             elif package in needspkcs:
-                print("Required packages are installed, however no file was detected at "+pathlib+"/engines-3/pkcs11.dylib . A link may be needed.")
+                print("Required packages are installed, however no file was detected at "+pathlib+"/ossl-modules/pkcs11.dylib . A link may be needed.")
         if search("libykcs11.dylib", checkdir):
             print("libykcs11.dylib exists in "+pathlib)
         elif package in needslibykcs:
