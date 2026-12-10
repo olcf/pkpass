@@ -11,21 +11,21 @@ from setuptools import setup, Command
 import versioneer
 
 REQUIRED = [
-    "PyYAML==6.0.3",
+    "PyYAML==6.0.4",
     "SQLAlchemy==1.4.54",
     "colored==2.3.2",
-    "cryptography==46.0.7",
-    "exrex==0.12.0",
+    "cryptography==50.0.0",
+    "exrex==0.14.0",
     "mock==5.2.0",
-    "pem==23.1.0",
+    "pem==26.1.0",
     "pylibyaml==0.1.0",
     "pyperclip==1.11.0",
     "pyseltongue==1.0.2",
     "python-dateutil==2.9.0.post0",
     "ruamel.yaml.clib==0.2.15",
     "ruamel.yaml==0.19.1",
-    "setuptools==78.1.1",
-    "tqdm==4.67.3",
+    "setuptools==83.0.0",
+    "tqdm==4.70.1",
 ]
 
 HOME = os.path.expanduser("~")
@@ -340,7 +340,7 @@ CMDCLASS["verify"] = Verify
 setup(
     version=versioneer.get_version(),
     install_requires=REQUIRED,
-    python_requires=">=3.10",
+    python_requires=">=3.11",
     extras_require={"testing": ["mock", "tox"]},
     cmdclass=CMDCLASS,
 )
