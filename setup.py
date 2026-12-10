@@ -11,13 +11,13 @@ from setuptools import setup, Command
 import versioneer
 
 REQUIRED = [
-    "PyYAML==6.0.3",
+    "PyYAML==6.0.4",
     "SQLAlchemy==1.4.54",
     "colored==2.3.2",
     "cryptography==50.0.0",
-    "exrex==0.12.0",
+    "exrex==0.14.0",
     "mock==5.2.0",
-    "pem==23.1.0",
+    "pem==26.1.0",
     "pylibyaml==0.1.0",
     "pyperclip==1.11.0",
     "pyseltongue==1.0.2",
@@ -25,7 +25,7 @@ REQUIRED = [
     "ruamel.yaml.clib==0.2.15",
     "ruamel.yaml==0.19.1",
     "setuptools==83.0.0",
-    "tqdm==4.67.3",
+    "tqdm==4.70.1",
 ]
 
 HOME = os.path.expanduser("~")
