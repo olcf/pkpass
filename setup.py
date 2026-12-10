@@ -14,7 +14,7 @@ REQUIRED = [
     "PyYAML==6.0.3",
     "SQLAlchemy==1.4.54",
     "colored==2.3.2",
-    "cryptography==46.0.7",
+    "cryptography==50.0.0",
     "exrex==0.12.0",
     "mock==5.2.0",
     "pem==23.1.0",
@@ -340,7 +340,7 @@ CMDCLASS["verify"] = Verify
 setup(
     version=versioneer.get_version(),
     install_requires=REQUIRED,
-    python_requires=">=3.10",
+    python_requires=">=3.11",
     extras_require={"testing": ["mock", "tox"]},
     cmdclass=CMDCLASS,
 )
