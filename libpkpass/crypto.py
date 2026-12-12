@@ -162,20 +162,19 @@ def pk_decrypt_string(
                 returncode = proc.returncode
         elif SCBackend == "yubi":
             # todo: this can be improved to not use temp files
-            # https://developers.yubico.com/yubico-piv-tool/YKCS11/Supported_applications/openssl_engine.html
+            # https://developers.yubico.com/yubico-piv-tool/YKCS11/Supported_applications/openssl_engine.html (engines are removed in OpenSSL 4; pkcs11-provider is used instead)
             with NamedTemporaryFile(delete=False) as fname:
                 fname.write(urlsafe_b64decode(ciphertext_derived_key))
             command = [
                 "openssl",
                 "pkeyutl",
                 "-decrypt",
-                "-engine", "pkcs11",
-                "-keyform", "engine",
+                "-provider", "pkcs11", "-provider", "default",
                 "-inkey", "pkcs11:type=private;pin-value=" + passphrase + ";serial=" + get_card_serial(card_slot),
                 "-pkeyopt", "rsa_padding_mode:pkcs1",
                 "-in", fname.name
             ]
-            with Popen(command, stdout=PIPE, stdin=PIPE, stderr=STDOUT, env=dict(environ, PKCS11_MODULE_PATH=PKCS11_module_path)) as proc:
+            with Popen(command, stdout=PIPE, stdin=PIPE, stderr=STDOUT, env=dict(environ, PKCS11_PROVIDER_MODULE=PKCS11_module_path)) as proc:
                 stdout, _ = proc.communicate(
                     input=urlsafe_b64decode(ciphertext_derived_key)
                 )
@@ -237,7 +236,7 @@ def pk_sign_string(string, identity, passphrase, SCBackend="opensc", card_slot=N
                 signature = urlsafe_b64encode(handle_python_strings(sigfile.read()))
         elif SCBackend == "yubi":
             # todo: this can be improved to not use temp files
-            # https://developers.yubico.com/yubico-piv-tool/YKCS11/Supported_applications/openssl_engine.html
+            # https://developers.yubico.com/yubico-piv-tool/YKCS11/Supported_applications/openssl_engine.html (engines are removed in OpenSSL 4; pkcs11-provider is used instead)
             with NamedTemporaryFile(delete=False) as fname:
                 fname.write(stringhash.encode("UTF-8"))
             with NamedTemporaryFile(delete=False) as out:
@@ -245,14 +244,13 @@ def pk_sign_string(string, identity, passphrase, SCBackend="opensc", card_slot=N
                     "openssl",
                     "pkeyutl",
                     "-sign",
-                    "-engine", "pkcs11",
-                    "-keyform", "engine",
+                    "-provider", "pkcs11", "-provider", "default",
                     "-inkey", "pkcs11:type=private;pin-value=" + passphrase + ";serial=" + get_card_serial(card_slot),
                     "-pkeyopt", "rsa_padding_mode:pkcs1",
                     "-in", fname.name,
                     "-out", out.name
                 ]
-                with Popen(command, stdout=PIPE, stdin=PIPE, stderr=STDOUT, env=dict(environ, PKCS11_MODULE_PATH=PKCS11_module_path)) as proc:
+                with Popen(command, stdout=PIPE, stdin=PIPE, stderr=STDOUT, env=dict(environ, PKCS11_PROVIDER_MODULE=PKCS11_module_path)) as proc:
                     stdout, _ = proc.communicate(
                         input=stringhash.encode("UTF-8")
                     )
